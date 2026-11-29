@@ -125,7 +125,10 @@ function SpaceCityTextPart() {
   const scaledStageHeight =
     STAGE_ANCHOR_Y + (STAGE_HEIGHT - STAGE_ANCHOR_Y) * stageScale;
   const headingLeft = isMobile ? 44 : Math.max(420, 585 * stageScale);
-  const headingWidth = Math.max(0, Math.min(800, viewportWidth - headingLeft - 44));
+  const headingWidth = Math.max(
+    0,
+    Math.min(800, viewportWidth - headingLeft - (isMobile ? 44 : 160)),
+  );
 
   const previousSlide = () => {
     setSlideIndex((current) => (current - 1 + SLIDES.length) % SLIDES.length);

@@ -42,6 +42,14 @@
   width: max-content;
 }
 
+.left-section-detail .detail-home-title {
+  line-height: normal;
+}
+
+.left-section-detail .detail-home-title-zh {
+  line-height: 1.5;
+}
+
 @media screen and (max-width: 1280px) {
   .left-section {
     height: 160px;

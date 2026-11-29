@@ -16,11 +16,20 @@
   zoom: var(--project-detail-counter-scale);
 }
 
-@media screen and (min-width: 1281px) {
-  .pageNoHeading .stage :global(.middle-section) > :global(.text-box) {
-    position: sticky;
-    top: 44px;
-    z-index: 30;
+.pageNoHeading .stage :global(.text-box) h3 {
+  margin-top: 0 !important;
+}
+
+@media screen and (min-width: 481px) {
+  .pageNoHeading .stage :global(.middle-section) {
+    margin-left: var(--project-detail-middle-left) !important;
+  }
+
+  .pageNoHeading .stage :global(.text-box) {
+    max-width: calc(
+      100vw - var(--project-detail-heading-left) -
+        var(--project-detail-right-clearance)
+    );
   }
 }
 
@@ -30,7 +39,9 @@
     width: 800px;
     max-width: 800px;
     height: auto;
-    margin: 28px 0 0 585px !important;
+    margin-top: 44px !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
     padding: 0;
     overflow: visible;
     z-index: auto;

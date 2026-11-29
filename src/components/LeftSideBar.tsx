@@ -46,12 +46,12 @@ function LeftSideBar()
         ) : (
           language === "zh" ? (
             <Link className="home-link" to={"/"} style={{ textDecoration: "none", color: "black" }}>
-                <p style={{ fontFamily: "HY Jin", fontSize: "19.2px", letterSpacing: "0.03em" }}>应凹凹做了些平面设计。</p>
+                <p className="detail-home-title detail-home-title-zh" style={{ fontFamily: "HY Jin", fontSize: "19.2px", letterSpacing: "0.03em" }}>应凹凹做了些平面设计。</p>
             </Link>
           ) : (
             <div>
               <Link className="home-link" to={"/"} style={{ textDecoration: "none", color: "black" }}>
-                <p>Aoao Ying Graphic design.</p>
+                <p className="detail-home-title">Aoao Ying Graphic design.</p>
               </Link>
             </div>
           )

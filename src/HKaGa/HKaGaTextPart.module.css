@@ -8,13 +8,13 @@
 }
 
 .textBox {
-  width: min(800px, calc(100% - var(--content-left) - 44px));
+  width: min(800px, calc(100% - var(--content-left) - 160px));
   margin-left: var(--content-left);
 }
 
 .title {
   width: max-content;
-  margin-top: 1px;
+  margin-top: 0;
   cursor: pointer;
 }
 
@@ -72,6 +72,14 @@
 .imageStack img:first-child {
   width: 106%;
   align-self: center;
+}
+
+@media screen and (min-width: 1281px) {
+  .textBox {
+    width: min(800px, calc(100% - 840px));
+    margin-right: auto;
+    margin-left: auto;
+  }
 }
 
 @media screen and (max-width: 1280px) {

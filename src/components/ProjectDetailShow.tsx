@@ -106,6 +106,15 @@ function ProjectDetailShow({
   const scale = Math.min(1, stageAvailableWidth / designWidth);
   const scaledWidth = designWidth * scale;
   const scaledHeight = anchorY + (designHeight - anchorY) * scale;
+  const stageLeft = (availableWidth - scaledWidth) / 2;
+  const stageHeadingLeft = stageLeft + headingLeft * scale;
+  const legacyContentLeft = isMobile
+    ? sidePadding
+    : Math.max(headingMinLeft, stageHeadingLeft);
+  const middleSectionLeft = isMobile
+    ? headingLeft
+    : (legacyContentLeft - stageLeft) / Math.max(scale, 0.001);
+  const rightClearance = isMobile ? sidePadding : 160;
   const resolvedHeadingLeft = isMobile
     ? sidePadding
     : Math.max(headingMinLeft, headingLeft * scale);
@@ -113,7 +122,7 @@ function ProjectDetailShow({
     0,
     Math.min(
       headingWidth,
-      availableWidth - resolvedHeadingLeft - sidePadding,
+      availableWidth - resolvedHeadingLeft - rightClearance,
     ),
   );
   const toggleDescription = () => {
@@ -128,6 +137,13 @@ function ProjectDetailShow({
     <main
       ref={containerRef}
       className={`${styles.page} ${title ? "" : styles.pageNoHeading} ${className}`.trim()}
+      style={
+        {
+          "--project-detail-heading-left": `${legacyContentLeft}px`,
+          "--project-detail-middle-left": `${middleSectionLeft}px`,
+          "--project-detail-right-clearance": `${rightClearance}px`,
+        } as CSSProperties
+      }
     >
       {title ? (
         <section
@@ -272,7 +288,7 @@ function ProjectDetailFrame({
   children,
   designHeight,
   designWidth,
-  anchorY,
+  anchorY = 44,
   stageGutter = 44,
 }: ProjectDetailFrameProps) {
   const { language } = useLanguage();
@@ -290,6 +306,10 @@ function ProjectDetailFrame({
   );
 }
 
-export { ProjectDetailCarousel, ProjectDetailFrame, ProjectSpecsBlock };
+export {
+  ProjectDetailCarousel,
+  ProjectDetailFrame,
+  ProjectSpecsBlock,
+};
 export type { ProjectDetailStageState };
 export default ProjectDetailShow;
