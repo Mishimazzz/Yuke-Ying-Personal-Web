@@ -2,6 +2,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type ComponentPropsWithoutRef,
   type CSSProperties,
   type ReactNode,
 } from "react";
@@ -56,6 +57,8 @@ type ProjectDetailFrameProps = {
   anchorY?: number;
   stageGutter?: number;
 };
+
+type ProjectSpecsBlockProps = ComponentPropsWithoutRef<"p">;
 
 function useContainerWidth<T extends HTMLElement>() {
   const containerRef = useRef<T>(null);
@@ -253,6 +256,18 @@ function ProjectDetailCarousel({
   );
 }
 
+function ProjectSpecsBlock({
+  children,
+  className = "",
+  ...props
+}: ProjectSpecsBlockProps) {
+  return (
+    <p {...props} className={`${styles.specs} ${className}`.trim()}>
+      <span className={styles.specsContent}>{children}</span>
+    </p>
+  );
+}
+
 function ProjectDetailFrame({
   children,
   designHeight,
@@ -275,6 +290,6 @@ function ProjectDetailFrame({
   );
 }
 
-export { ProjectDetailCarousel, ProjectDetailFrame };
+export { ProjectDetailCarousel, ProjectDetailFrame, ProjectSpecsBlock };
 export type { ProjectDetailStageState };
 export default ProjectDetailShow;

@@ -1,6 +1,7 @@
 import styles from "./DisciplineArchiveTextPart.module.css"
 import { useState } from 'react'
 import { useLanguage } from '../components/LanguageContext';
+import { ProjectSpecsBlock } from '../components/ProjectDetailShow';
 function DisciplineArchiveTextPart() {
   const images = [
     "/picture/Displine/displine_3.jpg",
@@ -65,19 +66,19 @@ function DisciplineArchiveTextPart() {
         <img src="/picture/Displine/displine_1.jpg" alt="" style={{ transform: "translateX(180px) rotate(0deg) scale(1.45)", marginTop: "180px" }} />
         <img src="/picture/Displine/displine_2.jpg" alt="" style={{ transform: "translateX(-350px) rotate(0deg) scale(1.45)", marginTop: "300px" }} />
         {language === "zh" ? (
-          <p style={{ fontFamily: "HY Jin", fontSize: "16.2px", color: "var(--font-color-brown)", transform: " rotate(0deg) translateX(670px) translateY(-660px)", width: "250px", textAlign: "left", letterSpacing: "1.2px" }}>
+          <ProjectSpecsBlock style={{ fontFamily: "HY Jin", fontSize: "16.2px", color: "var(--font-color-brown)", transform: " rotate(0deg) translateX(670px) translateY(-660px)", width: "250px", textAlign: "left", letterSpacing: "1.2px" }}>
             单张尺寸：<span style={{ fontFamily: "GT Alpina", fontSize: "15.5px" }}>300 × 420 mm</span><br />
             档案袋尺寸：<span style={{ fontFamily: "GT Alpina", fontSize: "15.5px" }}>350 × 500 mm</span><br />
             无再版印制。<br />
             由草蛇灰线出版小组发行。<br />
-          </p>
+          </ProjectSpecsBlock>
         ) : (
-            <p style={{ fontFamily: "GT Alpina", fontSize: "15.5px", color: "var(--font-color-brown)", transform: " rotate(0deg) translateX(670px) translateY(-660px)", width: "300px", textAlign: "left", letterSpacing: "1.2px" }}>
+            <ProjectSpecsBlock style={{ fontFamily: "GT Alpina", fontSize: "15.5px", color: "var(--font-color-brown)", transform: " rotate(0deg) translateX(670px) translateY(-660px)", width: "300px", textAlign: "left", letterSpacing: "1.2px" }}>
             Single sheet size: 300 × 420 mm<br />
             Archive size: 350 × 500 mm<br />
             Not subject to reprint.<br />
             Published by Foreshadow Pub. <br />
-          </p>
+          </ProjectSpecsBlock>
         )}
       </div>
 

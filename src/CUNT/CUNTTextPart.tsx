@@ -1,6 +1,7 @@
 import styles from "./CUNTTextPart.module.css";
 import {useState} from 'react'
 import { useLanguage } from '../components/LanguageContext';
+import { ProjectSpecsBlock } from '../components/ProjectDetailShow';
 
 function CUNTTextPart()
 {
@@ -73,15 +74,15 @@ function CUNTTextPart()
         {/* 默认1920宽 */}
         <img src="picture/CUNT/cunt_0 .png" alt="" style={{ transform: "translateX(420px) scale(1.4)", marginTop: "100px" }} />
         {language === "zh" ? (
-          <p style={{ fontFamily: "HY Jin", fontSize: "16.2px", color: "var(--font-color-red)", transform: " rotate(60deg) translateX(-340px) translateY(-400px)", width: "200px", textAlign: "left", letterSpacing: "1.2px" }}>
+          <ProjectSpecsBlock style={{ fontFamily: "HY Jin", fontSize: "16.2px", color: "var(--font-color-red)", transform: " rotate(60deg) translateX(-340px) translateY(-400px)", width: "200px", textAlign: "left", letterSpacing: "1.2px" }}>
             尺寸：<span style={{ fontFamily: "GT Alpina", fontSize: "15.5px" }}>6.4 × 11 inch</span><br />
               页数：<span style={{ fontFamily: "GT Alpina", fontSize: "15.5px" }}>86 </span>页<br />
-            </p>
+            </ProjectSpecsBlock>
         ):(
-            <p style={{ fontFamily: "GT Alpina", fontSize: "15.5px", color: "var(--font-color-red)", transform: " rotate(60deg) translateX(-340px) translateY(-400px)", width: "200px", textAlign: "left", letterSpacing: "1.2px" }}>
+            <ProjectSpecsBlock style={{ fontFamily: "GT Alpina", fontSize: "15.5px", color: "var(--font-color-red)", transform: " rotate(60deg) translateX(-340px) translateY(-400px)", width: "200px", textAlign: "left", letterSpacing: "1.2px" }}>
               Size: 6.4 x 11 inch<br />
               Page count: 86 pages<br />
-            </p>
+            </ProjectSpecsBlock>
         )}
       </div>
       

@@ -56,7 +56,7 @@
 .detailsEn {
   width: 71.02%;
   margin: 16px 0 0 0.76%;
-  font-size: clamp(10px, 0.91284vw, 15.5px);
+  font-size: 15.5px;
 }
 
 .detailsZh {
@@ -65,13 +65,20 @@
   left: 1.70789%;
   width: 14.7232%;
   color: var(--font-color-pink);
-  font-size: clamp(10px, 0.95406vw, 16.2px) !important;
+  font-size: 16.2px !important;
   transform: rotate(5deg);
 }
 
 .latin {
   font-family: "GT Alpina", serif !important;
   font-size: 0.95679em !important;
+}
+
+@media screen and (max-width: 1280px) {
+  .details {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 @media screen and (max-width: 480px) {

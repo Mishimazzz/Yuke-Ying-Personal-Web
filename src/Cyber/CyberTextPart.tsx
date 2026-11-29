@@ -1,6 +1,7 @@
 import styles from "./CyberTextPart.module.css";
 import { useState } from 'react'
 import { useLanguage } from '../components/LanguageContext';
+import { ProjectSpecsBlock } from '../components/ProjectDetailShow';
 
 function CyberTextPart() {
   const images = [
@@ -64,21 +65,21 @@ function CyberTextPart() {
         {/* 默认1920宽 */}
         <img src="/picture/Cyber/cybernetics_1.jpg" alt="" style={{ transform: "translateX(-470px) rotate(5deg) scale(1.15)", marginTop: "110px" }} />
         {language === "zh" ? (
-          <p style={{ fontFamily: "HY Jin", fontSize: "16.2px", color: "var(--font-color-cyber)", transform: " rotate(5deg) translateX(400px) translateY(-630px)", width: "350px", textAlign: "left", letterSpacing: "1.2px" }}>
+          <ProjectSpecsBlock style={{ fontFamily: "HY Jin", fontSize: "16.2px", color: "var(--font-color-cyber)", transform: " rotate(5deg) translateX(400px) translateY(-630px)", width: "350px", textAlign: "left", letterSpacing: "1.2px" }}>
             尺寸：<span style={{ fontFamily: "GT Alpina", fontSize: "15.5px" }}>148 × 210 mm</span><br />
             页数：<span style={{ fontFamily: "GT Alpina", fontSize: "15.5px" }}>271 </span>页<br />
             语言：英语<br />
         出版年份：<span style={{ fontFamily: "GT Alpina", fontSize: "15.5px" }}>2024</span><br />
             艺术指导：何翩翩与麦石设计工作室<br />
-          </p>
+          </ProjectSpecsBlock>
         ) : (
-            <p style={{ fontFamily: "GT Alpina", fontSize: "15.5px", color: "var(--font-color-cyber)", transform: " rotate(5deg) translateX(400px) translateY(-630px)", width: "350px", textAlign: "left", letterSpacing: "1.2px" }}>
+            <ProjectSpecsBlock style={{ fontFamily: "GT Alpina", fontSize: "15.5px", color: "var(--font-color-cyber)", transform: " rotate(5deg) translateX(400px) translateY(-630px)", width: "350px", textAlign: "left", letterSpacing: "1.2px" }}>
             Size: 148 × 210 mm<br />
             Page count: 271 pages<br />
             Language: English<br />
             Publish year: 2024<br />
             AD: Studio Pianpian He and Max Harvey<br />
-          </p>
+          </ProjectSpecsBlock>
         )}
       </div>
 

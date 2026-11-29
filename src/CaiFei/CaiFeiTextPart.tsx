@@ -1,6 +1,7 @@
 import styles from "./CaiFeiTextPart.module.css";
 import { useState } from 'react'
 import { useLanguage } from '../components/LanguageContext';
+import { ProjectSpecsBlock } from '../components/ProjectDetailShow';
 
 function CaiFeiTextPart() {
   const images = [
@@ -60,18 +61,18 @@ function CaiFeiTextPart() {
         {/* 默认1920宽 */}
         <img src="/picture/CaoFei/cftf_1.jpg" alt="" style={{ transform: "translateX(-350px) scale(1.3) rotate(-5deg)", marginTop: "160px" }} />
         {language === "zh" ? (
-          <p style={{ fontFamily: "HY Jin", fontSize: "16.2px", color: "var(--font-color-caofei)", transform: " rotate(-5deg) translateX(640px) translateY(-685px)", width: "400px", textAlign: "left", letterSpacing: "1.2px" }}>
+          <ProjectSpecsBlock style={{ fontFamily: "HY Jin", fontSize: "16.2px", color: "var(--font-color-caofei)", transform: " rotate(-5deg) translateX(640px) translateY(-685px)", width: "400px", textAlign: "left", letterSpacing: "1.2px" }}>
             客户：曹斐<br />
             设计：何翩翩与麦石设计工作室<br />
             设计助理：应凹凹<br />
-          </p>
+          </ProjectSpecsBlock>
         ) : (
-            <p style={{ fontFamily: "GT Alpina", fontSize: "15.5px", color: "var(--font-color-caofei)", transform: " rotate(-5deg) translateX(640px) translateY(-685px)", width: "400px", textAlign: "left", letterSpacing: "1.2px" }}>
+            <ProjectSpecsBlock style={{ fontFamily: "GT Alpina", fontSize: "15.5px", color: "var(--font-color-caofei)", transform: " rotate(-5deg) translateX(640px) translateY(-685px)", width: "400px", textAlign: "left", letterSpacing: "1.2px" }}>
             Client: Cao Fei<br />
             AD&D: Studio Pianpian He and Max Harvey<br />
             Design Assistant: Aoao Ying<br />
 
-          </p>
+          </ProjectSpecsBlock>
         )}
       </div>
 

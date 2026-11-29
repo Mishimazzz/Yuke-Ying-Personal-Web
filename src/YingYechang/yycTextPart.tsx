@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { useLanguage } from "../components/LanguageContext";
 import ProjectDetailShow, {
   ProjectDetailCarousel,
+  ProjectSpecsBlock,
 } from "../components/ProjectDetailShow";
 import "./yycTextPart.css";
 
@@ -74,7 +75,7 @@ function ProjectDescription({ language }: { language: string }) {
 function ProjectSpecs({ language }: { language: string }) {
   if (language === "zh") {
     return (
-      <p className="yyc-specs yyc-specs-zh">
+      <ProjectSpecsBlock className="yyc-specs yyc-specs-zh">
         尺寸：<span className="yyc-specs-latin">142 × 210 mm</span>
         <br />
         页数：<span className="yyc-specs-latin">304</span>页
@@ -82,12 +83,12 @@ function ProjectSpecs({ language }: { language: string }) {
         首版：<span className="yyc-specs-latin">200</span>份
         <br />
         仅赠亲友阅读，无商业意图。
-      </p>
+      </ProjectSpecsBlock>
     );
   }
 
   return (
-    <p className="yyc-specs yyc-specs-en">
+    <ProjectSpecsBlock className="yyc-specs yyc-specs-en">
       Size: 142 × 210 mm
       <br />
       Page count: 304 pages
@@ -95,7 +96,7 @@ function ProjectSpecs({ language }: { language: string }) {
       First edition: 200 copies
       <br />
       For reading only, not for sale.
-    </p>
+    </ProjectSpecsBlock>
   );
 }
 
@@ -113,15 +114,7 @@ function YycTextPart() {
       anchorY={STAGE_ANCHOR_Y}
       stageGutter={44}
     >
-      {({ scale }) => (
-        <div
-          className="yyc-content"
-          style={
-            {
-              "--spec-counter-scale": `${1 / Math.max(scale, 0.001)}`,
-            } as CssVariables
-          }
-        >
+      <div className="yyc-content">
           <div className="yyc-hero-panel">
             <div className="yyc-hero-content">
               <img
@@ -159,8 +152,7 @@ function YycTextPart() {
               alt="Everlasting Good Karma book detail"
             />
           </div>
-        </div>
-      )}
+      </div>
     </ProjectDetailShow>
   );
 }

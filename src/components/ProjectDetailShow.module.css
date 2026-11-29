@@ -79,6 +79,13 @@
   position: relative;
 }
 
+.specsContent {
+  display: block;
+  width: 100%;
+  transform: scale(var(--project-detail-counter-scale));
+  transform-origin: left top;
+}
+
 .carousel {
   position: relative;
   display: flex;
@@ -170,5 +177,12 @@
 
   .nextButton {
     right: 8px;
+  }
+}
+
+@media screen and (max-width: 1280px) {
+  .specs {
+    visibility: hidden;
+    pointer-events: none;
   }
 }

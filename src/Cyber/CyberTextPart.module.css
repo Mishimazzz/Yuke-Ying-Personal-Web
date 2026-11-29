@@ -6,7 +6,7 @@
   justify-content: center;
   align-items: center;
   overflow: visible;
-  margin-top: 30px;
+  margin-top: calc(30px * var(--project-detail-counter-scale, 1));
   margin-bottom: 300px;
 }
 
@@ -60,3 +60,4 @@
 .arrow-right {
   right: 20px;
 }
+

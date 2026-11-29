@@ -48,8 +48,7 @@
   color: var(--font-color-orange);
   letter-spacing: 1.2px;
   white-space: nowrap;
-  transform: rotate(10deg) translateX(350px) translateY(-500px)
-    scale(var(--spec-counter-scale));
+  transform: rotate(10deg) translateX(350px) translateY(-500px);
   transform-origin: left top;
 }
 
@@ -86,12 +85,6 @@
   height: auto;
   object-fit: cover;
   transform: translateX(90px);
-}
-
-@media screen and (max-width: 1280px) {
-  .yyc-specs {
-    display: none;
-  }
 }
 
 @media screen and (max-width: 480px) {

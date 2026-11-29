@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { useLanguage } from "../components/LanguageContext";
+import { ProjectSpecsBlock } from "../components/ProjectDetailShow";
 import styles from "./SpaceCityTextPart.module.css";
 
 const DESIGN_WIDTH = 1920;
@@ -63,24 +64,24 @@ function ProjectDescription({ language }: { language: string }) {
 function ProjectDetails({ language }: { language: string }) {
   if (language === "zh") {
     return (
-      <p className={`${styles.details} ${styles.detailsZh}`}>
+      <ProjectSpecsBlock className={`${styles.details} ${styles.detailsZh}`}>
         客户：亚洲协会得克萨斯分会
         <br />
         艺术指导：何翩翩与麦石设计工作室
         <br />
         封面图片：<span className={styles.detailsLatin}>James Clar</span>
-      </p>
+      </ProjectSpecsBlock>
     );
   }
 
   return (
-    <p className={`${styles.details} ${styles.detailsEn}`}>
+    <ProjectSpecsBlock className={`${styles.details} ${styles.detailsEn}`}>
       Client: Asia Society Texas
       <br />
       AD: Studio Pianpian He and Max Harvey
       <br />
       Cover Image: James Clar
-    </p>
+    </ProjectSpecsBlock>
   );
 }
 
@@ -164,7 +165,12 @@ function SpaceCityTextPart() {
       >
         <div
           className={styles.stage}
-          style={{ transform: `scale(${stageScale})` } as CSSProperties}
+          style={
+            {
+              transform: `scale(${stageScale})`,
+              "--project-detail-counter-scale": `${1 / Math.max(stageScale, 0.001)}`,
+            } as CSSProperties
+          }
         >
           <div className={styles.heroPanel}>
             <div className={styles.heroContent}>

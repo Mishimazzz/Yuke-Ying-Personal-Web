@@ -1,6 +1,7 @@
 import styles from "./024TextPart.module.css";
 import { useState } from 'react'
 import { useLanguage } from '../components/LanguageContext';
+import { ProjectSpecsBlock } from '../components/ProjectDetailShow';
 
 function ZeroTwoFourTextPart() {
   const images = [
@@ -71,17 +72,17 @@ function ZeroTwoFourTextPart() {
         {/* 默认1920宽 */}
         <img src="picture/024/024_1.png" alt="" style={{ transform: "translateX(-450px) rotate(-5deg) scale(1.4)", marginTop: "150px" }} />
         {language === "zh" ? (
-          <p style={{ fontFamily: "HY Jin", fontSize: "16.2px", color: "var(--font-color-green)", transform: " rotate(-5deg) translateX(450px) translateY(-580px)", width: "250px", textAlign: "left", letterSpacing: "1.2px" }}>
+          <ProjectSpecsBlock style={{ fontFamily: "HY Jin", fontSize: "16.2px", color: "var(--font-color-green)", transform: " rotate(-5deg) translateX(450px) translateY(-580px)", width: "250px", textAlign: "left", letterSpacing: "1.2px" }}>
             尺寸：<span style={{ fontFamily: "GT Alpina", fontSize: "15.5px" }}>203 × 254 mm</span><br />
             页数：<span style={{ fontFamily: "GT Alpina", fontSize: "15.5px" }}>178 </span>页<br />
             校方统一印刷，仅此一本。<br />
-          </p>
+          </ProjectSpecsBlock>
         ) : (
-            <p style={{ fontFamily: "GT Alpina", fontSize: "15.5px", color: "var(--font-color-green)", transform: " rotate(-5deg) translateX(450px) translateY(-580px)", width: "300px", textAlign: "left", letterSpacing: "1.2px" }}>
+            <ProjectSpecsBlock style={{ fontFamily: "GT Alpina", fontSize: "15.5px", color: "var(--font-color-green)", transform: " rotate(-5deg) translateX(450px) translateY(-580px)", width: "300px", textAlign: "left", letterSpacing: "1.2px" }}>
             Size: 203 × 254 mm<br />
             Page count: 178 pages<br />
             School-issued, single copy only.<br />
-          </p>
+          </ProjectSpecsBlock>
         )}
       </div>
 

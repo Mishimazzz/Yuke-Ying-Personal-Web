@@ -1,6 +1,7 @@
 import styles from "./NainaiTextPart.module.css";
 import { useState } from 'react'
 import { useLanguage } from '../components/LanguageContext';
+import { ProjectSpecsBlock } from '../components/ProjectDetailShow';
 
 function NaiNaiTextPart() {
   const images = [
@@ -63,17 +64,17 @@ function NaiNaiTextPart() {
         {/* 默认1920宽 */}
         <img className="nainai_image" src="picture/Nainai/nainai_1.jpg" alt="" style={{ transform: "translateX(-80px) translateY(280px) rotate(5deg) scale(1.9)", marginTop: isOpen ? "70px" : "150px", transition: "margin-top 0.2s ease" }} />
         {language === "zh" ? (
-          <p style={{ fontFamily: "HY Jin", fontSize: "16.2px", color: "var(--font-color-pink)", transform: " rotate(5deg) translateX(-445px) translateY(550px)", width: "250px", textAlign: "left", letterSpacing: "1.2px" }}>
+          <ProjectSpecsBlock style={{ fontFamily: "HY Jin", fontSize: "16.2px", color: "var(--font-color-pink)", transform: " rotate(5deg) translateX(-445px) translateY(550px)", width: "250px", textAlign: "left", letterSpacing: "1.2px" }}>
             尺寸：<span style={{ fontFamily: "GT Alpina", fontSize: "15.5px" }}>340 × 486 mm</span><br />
             页数：<span style={{ fontFamily: "GT Alpina", fontSize: "15.5px" }}>4 </span>跨页<br />
         首刊由草蛇灰线出版小组发行。<br />
-      </p>
+      </ProjectSpecsBlock>
       ) : (
-            <p style={{ fontFamily: "GT Alpina", fontSize: "15.5px", color: "var(--font-color-pink)", transform: " rotate(5deg) translateX(-445px) translateY(550px)", width: "450px", textAlign: "left", letterSpacing: "1.2px" }}>
+            <ProjectSpecsBlock style={{ fontFamily: "GT Alpina", fontSize: "15.5px", color: "var(--font-color-pink)", transform: " rotate(5deg) translateX(-445px) translateY(550px)", width: "450px", textAlign: "left", letterSpacing: "1.2px" }}>
         Size: 340 × 486 mm<br />
         Page count: 4 spreads<br />
         The debut issue published by Foreshadow Pub.<br />
-      </p>
+      </ProjectSpecsBlock>
         )}
     </div>
 
