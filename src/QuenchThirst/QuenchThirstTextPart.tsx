@@ -30,10 +30,10 @@ function QuenchThirstTextPart()
         <div className="text-box">
           <h3
             className="title"
-            onClick={() => setIsOpen(!isOpen)}>
+            onClick={() => setIsOpen((open) => !open)}>
             {language === "zh" ? (<span className="zh-font" style={{ fontFamily: "HY Jin", fontSize: "19.2px", display: "inline-block" }}>止渴</span>) : ("Quench Thirst")}
           </h3>
-          <div className={`content ${isOpen ? "open" : ""} ${language === "zh" ? "zh-font" : ""}`}>
+          <div className={`${styles.content} ${isOpen ? styles.open : ""} ${language === "zh" ? "zh-font" : ""}`}>
             {language === "zh" ? (
               <p style={{ maxWidth: "550px", lineHeight: "25px", fontSize: "14.5px"}}>
                 <br />

@@ -24,14 +24,14 @@
   /* max-width: 430px;中文的尺寸大小 */
 }
 
-.text-box .content {
+.content {
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.4s ease, opacity 0.4s ease;
   opacity: 0;
 }
 
-.text-box .content.open {
+.open {
   max-height: 600px;
   opacity: 1;
 }

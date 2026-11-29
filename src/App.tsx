@@ -12,11 +12,13 @@ import Cyber from "./Cyber/CyberPage";
 import LG from "./LG/LGPage";
 import HKaGa from "./HKaGa/HKaGaPage";
 import { LanguageProvider } from "./components/LanguageContext";
+import ScrollPositionManager from "./components/ScrollPositionManager";
 
 function App() {
   return (
     <LanguageProvider>
       <Router>
+        <ScrollPositionManager />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/yingyechang" element={<YingYechang />} />
