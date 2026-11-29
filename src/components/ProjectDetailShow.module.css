@@ -4,7 +4,42 @@
   overflow-x: clip;
 }
 
+.pageNoHeading {
+  padding-top: 0;
+}
+
+.pageNoHeading .stage {
+  display: flow-root;
+}
+
+.pageNoHeading .stage :global(.text-box) {
+  zoom: var(--project-detail-counter-scale);
+}
+
+@media screen and (min-width: 1281px) {
+  .pageNoHeading .stage :global(.middle-section) > :global(.text-box) {
+    position: sticky;
+    top: 44px;
+    z-index: 30;
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 1280px) {
+  .pageNoHeading .stage :global(.middle-section) {
+    position: static;
+    width: 800px;
+    max-width: 800px;
+    height: auto;
+    margin: 28px 0 0 585px !important;
+    padding: 0;
+    overflow: visible;
+    z-index: auto;
+  }
+}
+
 .heading {
+  position: relative;
+  z-index: 20;
   display: flex;
   flex-direction: column;
   max-width: 800px;
@@ -29,7 +64,8 @@
 }
 
 .descriptionOpen {
-  max-height: 700px;
+  max-height: 2000px;
+  overflow: visible;
   opacity: 1;
 }
 
@@ -91,6 +127,10 @@
     padding-top: 280px;
   }
 
+  .pageNoHeading {
+    padding-top: 0;
+  }
+
   .heading {
     width: calc(100vw - 88px) !important;
     margin-left: 44px !important;
@@ -100,6 +140,10 @@
     width: 100% !important;
     height: auto !important;
     margin-top: 52px;
+  }
+
+  .pageNoHeading .stageShell {
+    margin-top: 0;
   }
 
   .stage {

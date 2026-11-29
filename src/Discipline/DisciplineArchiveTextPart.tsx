@@ -87,7 +87,7 @@ function DisciplineArchiveTextPart() {
           src="/picture/yingyechang/arrowLeft.png"
           alt="prev_button"
           onClick={prev}
-          className="arrow-left"
+          className={styles["arrow-left"]}
         />
 
         <img
@@ -100,7 +100,7 @@ function DisciplineArchiveTextPart() {
           src="/picture/yingyechang/arrowRight.png"
           alt="next_button"
           onClick={next}
-          className="arrow-right"
+          className={styles["arrow-right"]}
         />
       </div>
     </div>

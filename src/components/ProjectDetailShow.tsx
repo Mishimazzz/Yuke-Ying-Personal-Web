@@ -5,11 +5,12 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { useLanguage } from "./LanguageContext";
 import styles from "./ProjectDetailShow.module.css";
 
 type ProjectDetailShowProps = {
   language: string;
-  title: ReactNode;
+  title?: ReactNode;
   description?: ReactNode;
   children: ReactNode | ((state: ProjectDetailStageState) => ReactNode);
   designHeight: number;
@@ -46,6 +47,14 @@ type ProjectDetailCarouselProps = {
   imageClassName?: string;
   previousArrow?: string;
   nextArrow?: string;
+};
+
+type ProjectDetailFrameProps = {
+  children: ReactNode;
+  designHeight: number;
+  designWidth?: number;
+  anchorY?: number;
+  stageGutter?: number;
 };
 
 function useContainerWidth<T extends HTMLElement>() {
@@ -115,46 +124,48 @@ function ProjectDetailShow({
   return (
     <main
       ref={containerRef}
-      className={`${styles.page} ${className}`.trim()}
+      className={`${styles.page} ${title ? "" : styles.pageNoHeading} ${className}`.trim()}
     >
-      <section
-        className={styles.heading}
-        style={{
-          marginLeft: resolvedHeadingLeft,
-          width: resolvedHeadingWidth,
-        }}
-      >
-        <h3
-          className={`${styles.title} ${
-            description ? styles.interactiveTitle : ""
-          }`}
-          onClick={toggleDescription}
-          onKeyDown={(event) => {
-            if (
-              description &&
-              (event.key === "Enter" || event.key === " ")
-            ) {
-              event.preventDefault();
-              toggleDescription();
-            }
+      {title ? (
+        <section
+          className={styles.heading}
+          style={{
+            marginLeft: resolvedHeadingLeft,
+            width: resolvedHeadingWidth,
           }}
-          role={description ? "button" : undefined}
-          tabIndex={description ? 0 : undefined}
-          aria-expanded={description ? isDescriptionOpen : undefined}
         >
-          {title}
-        </h3>
-
-        {description ? (
-          <div
-            className={`${styles.description} ${
-              isDescriptionOpen ? styles.descriptionOpen : ""
-            } ${language === "zh" ? "zh-font" : ""}`}
+          <h3
+            className={`${styles.title} ${
+              description ? styles.interactiveTitle : ""
+            }`}
+            onClick={toggleDescription}
+            onKeyDown={(event) => {
+              if (
+                description &&
+                (event.key === "Enter" || event.key === " ")
+              ) {
+                event.preventDefault();
+                toggleDescription();
+              }
+            }}
+            role={description ? "button" : undefined}
+            tabIndex={description ? 0 : undefined}
+            aria-expanded={description ? isDescriptionOpen : undefined}
           >
-            {description}
-          </div>
-        ) : null}
-      </section>
+            {title}
+          </h3>
+
+          {description ? (
+            <div
+              className={`${styles.description} ${
+                isDescriptionOpen ? styles.descriptionOpen : ""
+              } ${language === "zh" ? "zh-font" : ""}`}
+            >
+              {description}
+            </div>
+          ) : null}
+        </section>
+      ) : null}
 
       <section
         className={styles.stageShell}
@@ -171,6 +182,9 @@ function ProjectDetailShow({
               height: isMobile ? "auto" : designHeight,
               transform: isMobile ? "none" : `scale(${scale})`,
               transformOrigin: `left ${anchorY}px`,
+              "--project-detail-counter-scale": isMobile
+                ? "1"
+                : `${1 / Math.max(scale, 0.001)}`,
             } as CSSProperties
           }
         >
@@ -239,6 +253,28 @@ function ProjectDetailCarousel({
   );
 }
 
-export { ProjectDetailCarousel };
+function ProjectDetailFrame({
+  children,
+  designHeight,
+  designWidth,
+  anchorY,
+  stageGutter = 44,
+}: ProjectDetailFrameProps) {
+  const { language } = useLanguage();
+
+  return (
+    <ProjectDetailShow
+      language={language}
+      designHeight={designHeight}
+      designWidth={designWidth}
+      anchorY={anchorY}
+      stageGutter={stageGutter}
+    >
+      {children}
+    </ProjectDetailShow>
+  );
+}
+
+export { ProjectDetailCarousel, ProjectDetailFrame };
 export type { ProjectDetailStageState };
 export default ProjectDetailShow;

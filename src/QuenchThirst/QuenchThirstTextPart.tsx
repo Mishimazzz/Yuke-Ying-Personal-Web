@@ -79,7 +79,7 @@ function QuenchThirstTextPart()
           src="/picture/yingyechang/arrowLeft.png"
           alt="prev_button"
           onClick={prev}
-          className="arrow-left"
+          className={styles["arrow-left"]}
         />
         
         <img
@@ -92,11 +92,11 @@ function QuenchThirstTextPart()
           src="/picture/yingyechang/arrowRight.png"
           alt="next_button"
           onClick={next}
-          className="arrow-right"
+          className={styles["arrow-right"]}
         />
       </div>
 
-      <div className="bottom-img">
+      <div className={styles["bottom-img"]}>
         <img src="/picture/QuenchThirst/quench_12.jpg" alt="" style={{
           transform: "translateX(335px) ", width: "1250px",height: "auto", }} />
       </div>
